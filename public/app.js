@@ -76,24 +76,10 @@
   function bokstavsordning(o) { return Object.keys(o).sort(); }
   function gcdAll(v) { return v.reduce(function (a, b) { return b ? gcdAll([b, a % b]) : a; }); }
 
-  /* ---------------- Kotten (SVG, egen figur) ---------------- */
-  var KOTTEN_FARG = "#b07d4b", KOTTEN_MORK = "#8a5f36", KOTTEN_OGON = "#2b2118";
-  function kottenSvg(uttryck, klass) {
-    // uttryck: "glad" | "tanker" | "hejar" | "firar" | "funderar"
-    var mun, ogen = "", extra = "";
-    if (uttryck === "hejar") { mun = '<path d="M22 36 q8 8 16 0" fill="none" stroke="' + KOTTEN_OGON + '" stroke-width="2.4" stroke-linecap="round"/>'; }
-    else if (uttryck === "firar") { mun = '<path d="M21 34 q9 12 18 0" fill="#fff"/><path d="M21 34 q9 12 18 0" fill="none" stroke="' + KOTTEN_OGON + '" stroke-width="2.4" stroke-linecap="round"/>'; extra = '<path d="M10 12 l3 6M50 12 l-3 6M30 6 v5" stroke="#e8a33d" stroke-width="2.2" stroke-linecap="round" fill="none"/>'; }
-    else if (uttryck === "tanker") { mun = '<path d="M24 37 h11" stroke="' + KOTTEN_OGON + '" stroke-width="2.4" stroke-linecap="round" fill="none"/>'; ogen = '<circle cx="46" cy="24" r="4" fill="none" stroke="' + KOTTEN_MORK + '" stroke-width="1.6" opacity=".5"/>'; }
-    else if (uttryck === "funderar") { mun = '<path d="M22 38 q8 -6 16 0" fill="none" stroke="' + KOTTEN_OGON + '" stroke-width="2.4" stroke-linecap="round"/>'; }
-    else { mun = '<path d="M22 34 q8 8 16 0" fill="none" stroke="' + KOTTEN_OGON + '" stroke-width="2.4" stroke-linecap="round"/>'; }
-    var oga = '<circle cx="23" cy="24" r="5.2" fill="#fff"/><circle cx="37" cy="24" r="5.2" fill="#fff"/>' +
-      '<circle cx="24" cy="24.6" r="2.5" fill="' + KOTTEN_OGON + '"/><circle cx="36" cy="24.6" r="2.5" fill="' + KOTTEN_OGON + '"/>';
-    return '<svg class="' + (klass || "kotten-svg") + '" viewBox="0 0 60 60" aria-hidden="true">' +
-      extra +
-      '<path d="M30 6 q9 4 12 12 q9 12 4 24 q-4 12 -16 14 q-12 -2 -16 -14 q-5 -12 4 -24 q3 -8 12 -12z" fill="' + KOTTEN_FARG + '"/>' +
-      '<path d="M19 20 q11 -5 22 0M16 30 q14 -5 28 0M16 40 q14 -4 28 0" stroke="' + KOTTEN_MORK + '" stroke-width="1.7" fill="none" opacity=".85" stroke-linecap="round"/>' +
-      oga + ogen + mun + '</svg>';
-  }
+  /* ---------------- Kotten ----------------
+     Åk 7–9: no Kotten figure in the app – Skolappar's own Kotten button in
+     the corner is the only one. The hint text stays. */
+  function kottenSvg() { return ""; }
   function kottenIkonFyll(container, uttryck, klass) {
     if (container) container.outerHTML = kottenSvg(uttryck, klass);
   }
@@ -328,10 +314,7 @@
   function kottenByt(uttryck) {
     var gammal = document.getElementById("kotten");
     if (!gammal) return;
-    var ny = document.createElement("span");
-    ny.innerHTML = kottenSvg(uttryck);
-    var svg = ny.firstChild;
-    gammal.replaceWith(svg);
+    gammal.remove();
   }
 
   /* ---------------- Händelser ---------------- */
